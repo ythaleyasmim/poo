@@ -1,13 +1,8 @@
 import tkinter as tk
-
 from telas import Cadastro
 
-
-
-janela=tk.Tk()
-
+janela = tk.Tk()
 
 Cadastro(janela)
-
 
 janela.mainloop()

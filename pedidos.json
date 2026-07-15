@@ -1,0 +1,58 @@
+[
+    {
+        "cliente": {
+            "nome": "ggggg",
+            "telefone": "55677",
+            "endereco": "gfggf4566"
+        },
+        "data": "15/07/2026 05:22:02",
+        "produtos": [
+            {
+                "nome": "Pizza",
+                "quantidade": 4,
+                "preco": 25
+            }
+        ],
+        "total": 100,
+        "avaliacao": "5"
+    },
+    {
+        "cliente": {
+            "nome": "ytalyanah",
+            "telefone": "6677",
+            "endereco": "Av. NetoMelhoroMundo"
+        },
+        "data": "15/07/2026 05:27:26",
+        "produtos": [
+            {
+                "nome": "Milk Shake",
+                "quantidade": 2,
+                "preco": 12
+            }
+        ],
+        "total": 24,
+        "avaliacao": "1"
+    },
+    {
+        "cliente": {
+            "nome": "mell",
+            "telefone": "87609",
+            "endereco": "vfdbbv5555"
+        },
+        "data": "15/07/2026 05:29:41",
+        "produtos": [
+            {
+                "nome": "Batata Frita",
+                "quantidade": 5,
+                "preco": 10
+            },
+            {
+                "nome": "Refrigerante",
+                "quantidade": 2,
+                "preco": 6
+            }
+        ],
+        "total": 62,
+        "avaliacao": "1"
+    }
+]

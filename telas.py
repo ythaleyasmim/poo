@@ -1,10 +1,9 @@
 import tkinter as tk
 from tkinter import messagebox
-import winsound
 
 from cliente import Cliente
 from pedido import Pedido
-
+from gerenciar_arquivo import salvar_pedido
 
 
 COR_FUNDO = "#ffd1dc"
@@ -13,77 +12,69 @@ COR_BOTAO = "#ff69b4"
 COR_TEXTO = "#8b005d"
 
 
-
 class Cadastro:
-
 
     def __init__(self, root):
 
         self.root = root
 
-        self.root.title("Iasmina's Lanchonete")
-        self.root.geometry("500x500")
-        self.root.configure(bg=COR_FUNDO)
-
-
-        titulo = tk.Label(
-            root,
-            text="🍔 Iasmina's Lanchonete 🍔",
-            font=("Arial",22,"bold"),
-            bg=COR_FUNDO,
-            fg=COR_TEXTO
+        self.root.title(
+            "Iasmina's Lanchonete"
         )
 
-        titulo.pack(pady=20)
+        self.root.geometry(
+            "500x500"
+        )
 
+        self.root.configure(
+            bg=COR_FUNDO
+        )
+
+        tk.Label(
+            root,
+            text="🍔 Iasmina's Lanchonete 🍔",
+            font=("Arial", 22, "bold"),
+            bg=COR_FUNDO,
+            fg=COR_TEXTO
+        ).pack(
+            pady=20
+        )
 
         tk.Label(
             root,
             text="Cadastro do Cliente",
-            font=("Arial",16,"bold"),
+            font=("Arial", 16, "bold"),
             bg=COR_FUNDO
         ).pack()
-
-
 
         self.nome = self.criar_campo(
             "Nome:"
         )
 
-
         self.telefone = self.criar_campo(
             "Telefone:"
         )
-
 
         self.endereco = self.criar_campo(
             "Endereço:"
         )
 
-
-
-        botao = tk.Button(
+        tk.Button(
             root,
             text="Continuar",
             bg=COR_BOTAO,
             fg="white",
-            font=("Arial",12,"bold"),
+            font=("Arial", 12, "bold"),
             width=15,
             command=self.abrir_pedido
+        ).pack(
+            pady=30
         )
 
-        botao.pack(pady=30)
-
-
-
-        root.bind(
-            "<Return>",
-            lambda evento:self.abrir_pedido()
-        )
-
-
-
-    def criar_campo(self,texto):
+    def criar_campo(
+        self,
+        texto
+    ):
 
         tk.Label(
             self.root,
@@ -91,40 +82,38 @@ class Cadastro:
             bg=COR_FUNDO
         ).pack()
 
-
-        entrada=tk.Entry(
+        entrada = tk.Entry(
             self.root,
             width=35,
-            font=("Arial",12)
+            font=("Arial", 12)
         )
 
-
-        entrada.pack(pady=5)
-
+        entrada.pack(
+            pady=5
+        )
 
         return entrada
 
-
-
     def abrir_pedido(self):
 
-        if self.nome.get()=="":
+        if self.nome.get() == "":
+
             messagebox.showwarning(
                 "Aviso",
                 "Digite seu nome."
             )
+
             return
 
-
-
-        cliente=Cliente(
+        cliente = Cliente(
             self.nome.get(),
             self.telefone.get(),
             self.endereco.get()
         )
 
-
-        nova=tk.Toplevel(self.root)
+        nova = tk.Toplevel(
+            self.root
+        )
 
         PedidoTela(
             nova,
@@ -132,20 +121,27 @@ class Cadastro:
         )
 
 
-
-
-
 class PedidoTela:
 
+    def __init__(
+        self,
+        janela,
+        cliente
+    ):
 
-    def __init__(self,janelacliente,cliente):
+        self.cliente = cliente
+        self.pedido = Pedido()
+        self.janela = janela
 
+        self.menu = {
+            "Hambúrguer": 15,
+            "Batata Frita": 10,
+            "Refrigerante": 6,
+            "Milk Shake": 12,
+            "Pizza": 25
+        }
 
-        self.cliente=cliente
-        self.pedido=Pedido()
-
-        self.janela=janelacliente
-
+        self.quantidades = {}
 
         self.janela.title(
             "Cardápio"
@@ -159,43 +155,19 @@ class PedidoTela:
             bg=COR_FUNDO
         )
 
-
         tk.Label(
             self.janela,
             text="Nosso Cardápio",
-            font=("Arial",22,"bold"),
+            font=("Arial", 22, "bold"),
             bg=COR_FUNDO,
             fg=COR_TEXTO
-        ).pack(pady=20)
+        ).pack(
+            pady=20
+        )
 
+        for produto, preco in self.menu.items():
 
-        tk.Label(
-            self.janela,
-            text="Digite a quantidade desejada:",
-            bg=COR_FUNDO
-        ).pack()
-
-
-
-        self.menu={
-
-            "Hambúrguer":15,
-            "Batata Frita":10,
-            "Refrigerante":6,
-            "Milk Shake":12,
-            "Pizza":25
-
-        }
-
-
-
-        self.quantidades={}
-
-
-
-        for produto,preco in self.menu.items():
-
-            quadro=tk.Frame(
+            quadro = tk.Frame(
                 self.janela,
                 bg=COR_CAIXA
             )
@@ -206,78 +178,61 @@ class PedidoTela:
                 pady=5
             )
 
-
             tk.Label(
                 quadro,
-                text=f"{produto} - R${preco}",
+                text=f"{produto} - R$ {preco}",
                 width=25,
                 bg=COR_CAIXA,
                 fg=COR_TEXTO,
-                font=("Arial",11,"bold")
+                font=("Arial", 11, "bold")
             ).pack(
                 side="left"
             )
 
-
-            entrada=tk.Entry(
+            entrada = tk.Entry(
                 quadro,
                 width=10,
                 justify="center"
             )
-
 
             entrada.insert(
                 0,
                 "0"
             )
 
-
             entrada.pack(
                 side="right",
                 padx=10
             )
 
-
-            self.quantidades[produto]=entrada
-
-
-
+            self.quantidades[
+                produto
+            ] = entrada
 
         tk.Button(
             self.janela,
             text="Finalizar Pedido",
             bg=COR_BOTAO,
             fg="white",
-            font=("Arial",12,"bold"),
+            font=("Arial", 12, "bold"),
             command=self.finalizar
-        ).pack(pady=30)
-
-
-
-        self.janela.bind(
-            "<Return>",
-            lambda evento:self.finalizar()
+        ).pack(
+            pady=30
         )
-
-
-
-
 
     def finalizar(self):
 
-
         try:
 
+            for produto, preco in self.menu.items():
 
-            for produto,preco in self.menu.items():
-
-
-                quantidade=int(
-                    self.quantidades[produto].get()
+                quantidade = int(
+                    self.quantidades[
+                        produto
+                    ].get()
                 )
 
-
-                if quantidade>0:
+                if quantidade > 0:
 
                     self.pedido.adicionar_produto(
                         produto,
@@ -285,10 +240,7 @@ class PedidoTela:
                         preco
                     )
 
-
-
         except ValueError:
-
 
             messagebox.showerror(
                 "Erro",
@@ -297,9 +249,9 @@ class PedidoTela:
 
             return
 
-
-
-        if len(self.pedido.produtos)==0:
+        if len(
+            self.pedido.produtos
+        ) == 0:
 
             messagebox.showwarning(
                 "Aviso",
@@ -308,12 +260,9 @@ class PedidoTela:
 
             return
 
-
-
-        nova=tk.Toplevel(
+        nova = tk.Toplevel(
             self.janela
         )
-
 
         Confirmacao(
             nova,
@@ -322,47 +271,32 @@ class PedidoTela:
         )
 
 
-
-
-
 class Confirmacao:
 
+    def __init__(
+        self,
+        janela,
+        cliente,
+        pedido
+    ):
 
-    def __init__(self,janela,cliente,pedido):
+        self.janela = janela
+        self.cliente = cliente
+        self.pedido = pedido
 
-
-        self.janela=janela
-
-
-        self.janela.title(
+        janela.title(
             "Confirmação"
         )
 
-
-        self.janela.geometry(
-            "500x500"
+        janela.geometry(
+            "500x600"
         )
 
-
-        self.janela.configure(
+        janela.configure(
             bg=COR_FUNDO
         )
 
-
-
-        tk.Label(
-            janela,
-            text="✅ Pedido Confirmado",
-            font=("Arial",22,"bold"),
-            bg=COR_FUNDO,
-            fg=COR_TEXTO
-        ).pack(
-            pady=20
-        )
-
-
-
-        texto=f"""
+        texto = f"""
 Cliente:
 {cliente.nome}
 
@@ -372,59 +306,81 @@ Telefone:
 Endereço:
 {cliente.endereco}
 
-
-----------------------
+Data do pedido:
+{pedido.data}
 
 Produtos:
 """
 
-
-
         for item in pedido.produtos:
 
-            texto+=(
+            texto += (
                 f"\n{item['nome']} "
                 f"x{item['quantidade']}"
             )
 
-
-        texto+=(
-            f"\n\nTotal: R$ {pedido.calcular_total():.2f}"
+        texto += (
+            f"\n\nTotal: "
+            f"R$ {pedido.calcular_total():.2f}"
         )
-
-
 
         tk.Label(
             janela,
             text=texto,
             bg=COR_FUNDO,
             justify="left",
-            font=("Arial",12)
+            font=("Arial", 12)
+        ).pack(
+            pady=20
+        )
+
+        tk.Label(
+            janela,
+            text="Avalie nosso atendimento (1 a 5)",
+            bg=COR_FUNDO,
+            font=("Arial", 12, "bold")
         ).pack()
 
+        self.avaliacao = tk.StringVar(
+            value="5"
+        )
 
+        tk.OptionMenu(
+            janela,
+            self.avaliacao,
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+        ).pack(
+            pady=10
+        )
 
         tk.Button(
             janela,
             text="Concluir",
             bg=COR_BOTAO,
             fg="white",
-            font=("Arial",12,"bold"),
+            font=("Arial", 12, "bold"),
             command=self.final
         ).pack(
             pady=20
         )
 
-
-
     def final(self):
 
-        winsound.Beep(1000, 500)
-
+        salvar_pedido(
+            self.cliente,
+            self.pedido,
+            self.avaliacao.get()
+        )
 
         messagebox.showinfo(
-            "Sucesso",
-            "Compra realizada com sucesso!"
+            "Pedido salvo",
+            f"Pedido salvo com sucesso!\n\n"
+            f"Data e hora:\n"
+            f"{self.pedido.data}"
         )
 
         self.janela.destroy()
