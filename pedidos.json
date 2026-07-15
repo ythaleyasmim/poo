@@ -54,5 +54,49 @@
         ],
         "total": 62,
         "avaliacao": "1"
+    },
+    {
+        "cliente": {
+            "nome": "mell",
+            "telefone": "4002 8922",
+            "endereco": "Av. Neto67"
+        },
+        "data": "15/07/2026 06:44:29",
+        "produtos": [
+            {
+                "nome": "Hambúrguer",
+                "quantidade": 1,
+                "preco": 15
+            },
+            {
+                "nome": "Batata Frita",
+                "quantidade": 1,
+                "preco": 10
+            },
+            {
+                "nome": "Milk Shake",
+                "quantidade": 1,
+                "preco": 12
+            }
+        ],
+        "total": 37,
+        "avaliacao": "1"
+    },
+    {
+        "cliente": {
+            "nome": "ffffff",
+            "telefone": "666",
+            "endereco": "ccc555555555ffffffff"
+        },
+        "data": "15/07/2026 08:22:45",
+        "produtos": [
+            {
+                "nome": "Milk Shake",
+                "quantidade": 8,
+                "preco": 12
+            }
+        ],
+        "total": 96,
+        "avaliacao": "3"
     }
 ]
